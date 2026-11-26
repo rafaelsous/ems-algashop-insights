@@ -2,6 +2,7 @@ package com.rafaelsousa.algashop.insights.presentation.insights;
 
 import com.rafaelsousa.algashop.insights.application.insights.InsightsQueryService;
 import com.rafaelsousa.algashop.insights.application.insights.TopSellingProductOutput;
+import com.rafaelsousa.algashop.insights.infrastructure.security.check.SecurityAnnotations.CanReadMetrics;
 
 import lombok.RequiredArgsConstructor;
 
@@ -20,6 +21,7 @@ import java.util.List;
 public class InsightsController {
     private final InsightsQueryService insightsQueryService;
 
+    @CanReadMetrics
     @GetMapping("/top-selling-products")
     public List<TopSellingProductOutput> getTopSellingProducts(
             @RequestParam @DateTimeFormat(pattern = "yyyy-MM") YearMonth yearMonth) {
